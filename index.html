@@ -27,8 +27,13 @@ h1{font-size:12cqmin;line-height:1.25}h2{font-size:8cqmin}
 .days{font-size:min(20cqw,30cqh);font-weight:600;line-height:1}.days small{font-size:.35em;margin-left:.2em}
 .clock{font-size:min(12cqw,16cqh);font-weight:300}
 .list{width:100%;max-width:900px}#s5>:first-child{margin-top:0}
-.row{font-size:max(.8rem,4cqmin);display:flex;align-items:center;gap:12px;padding:12px 18px;margin-bottom:8px;text-align:left;border-radius:18px}
-.row .d{width:6.5em;color:var(--sub);flex:none}.row .n{flex:1;font-weight:600}.row .l{font-weight:700;white-space:nowrap}
+/* 清單只在標題下方捲動；窄格子改兩行排列 */
+#s5{overflow:hidden}
+#s5 .list{flex:1;min-height:0;min-width:0;overflow:hidden auto}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "d l";align-items:center;gap:2px 6px;padding:8px 10px;margin-bottom:6px;text-align:left;border-radius:14px;font-size:clamp(.75rem,7cqmin,1.05rem)}
+.row .d{grid-area:d;color:var(--sub);white-space:nowrap}.row .n{grid-area:n;font-weight:600;overflow-wrap:anywhere}.row .l{grid-area:l;font-weight:700;white-space:nowrap}
+.row .tag{display:inline-block;margin-left:4px}
+@container (min-width:480px){.row{grid-template-columns:7em minmax(0,1fr) auto;grid-template-areas:"d n l";gap:12px;padding:12px 18px}}
 .tag{font-size:.75rem;border:1px solid currentColor;border-radius:99px;padding:1px 7px;margin-left:6px;color:var(--hot);white-space:nowrap}
 .k1{color:#9a6200}.k2{color:#2456c9}.k3{color:#0f7355}
 :root[data-theme=dark] .k1{color:#ffd27a}:root[data-theme=dark] .k2{color:#9dbdff}:root[data-theme=dark] .k3{color:#7fe3bd}
@@ -40,7 +45,7 @@ button:focus-visible{outline:2px solid var(--hot)}
 .idle nav{opacity:0}.idle{cursor:none}
 .fall{position:fixed;top:-8vh;font-size:3.5vmin;pointer-events:none;animation:fall linear infinite;z-index:2}
 @keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
-@media(max-width:520px){button{padding:9px 6px;min-width:0;font-size:.8rem}.row{padding:10px;gap:8px;font-size:.9rem}}
+@media(max-width:520px){button{padding:9px 6px;min-width:0;font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.blob{animation:none}.fall{display:none}}
 </style>
 </head>
@@ -149,7 +154,7 @@ theme();rebuild();tick();show(-1);wake();
 setInterval(tick,250);
 setInterval(()=>{sec++;
  if(sec%6===0){mi++;majors();tick()}
- const l=$('s5');if(sec%3===0){if(l.scrollHeight-l.clientHeight-l.scrollTop<3)l.scrollTo({top:0});else l.scrollBy({top:l.clientHeight*.25,behavior:'smooth'})}},1000);
+ const l=document.querySelector('#s5 .list');if(sec%3===0){if(l.scrollHeight-l.clientHeight-l.scrollTop<3)l.scrollTo({top:0});else l.scrollBy({top:l.clientHeight*.25,behavior:'smooth'})}},1000);
 </script>
 </body>
 </html>
