@@ -43,10 +43,8 @@ button{font:inherit;font-size:.9rem;color:inherit;background:none;border:0;borde
 button[aria-pressed=true]{background:var(--edge);font-weight:700}
 button:focus-visible{outline:2px solid var(--hot)}
 .idle nav{opacity:0}.idle{cursor:none}
-.fall{position:fixed;top:-8vh;font-size:3.5vmin;pointer-events:none;animation:fall linear infinite;z-index:2}
-@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
 @media(max-width:520px){button{padding:9px 6px;min-width:0;font-size:.8rem}}
-@media(prefers-reduced-motion:reduce){.blob{animation:none}.fall{display:none}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
 </style>
 </head>
 <body>
@@ -123,8 +121,6 @@ function rebuild(){
  pane(3,'下一個放假日',all.find(e=>e.t==='h'));
  pane(4,'下一個節氣',all.find(e=>e.t==='s'));
  $('s5').innerHTML=cam(5,'全部節日')+`<div class="list">${all.map(e=>`<div class="row glass ${e.day===today?'hit':''}"><span class="d">${date(e.day)}</span><span class="n">${e.n}${tag(e)}</span><span class="l">${e.day===today?'🎉 節日到了':`剩 ${e.day-today} 天`}</span></div>`).join('')}</div>`;
- document.querySelectorAll('.fall').forEach(x=>x.remove());
- if(todays.some(e=>e.t!=='s'))for(let i=0;i<28;i++){const f=document.createElement('i');f.className='fall';f.textContent=['🎉','✨','🎊'][i%3];f.style.cssText=`left:${Math.random()*100}vw;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*14}s`;document.body.appendChild(f)}
 }
 function tick(){
  if(Math.floor((now()+TZ)/DAY)!==today)rebuild();
